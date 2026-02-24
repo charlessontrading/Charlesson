@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presencia Europea — Tu empresa en España</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream2: #EDE6D6;
+    --dark: #0E0E0E;
+    --dark2: #161614;
+    --dark3: #1E1E1A;
+    --gold: #B8974A;
+    --gold2: #D4B06A;
+    --muted: #7A7568;
+    --border: rgba(184,151,74,0.18);
+    --border2: rgba(184,151,74,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: -200%;
+    width: 400%;
+    height: 400%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+    animation: grain 8s steps(10) infinite;
+  }
+  @keyframes grain {
+    0%,100%{transform:translate(0,0)} 10%{transform:translate(-2%,-3%)} 20%{transform:translate(3%,2%)}
+    30%{transform:translate(-1%,4%)} 40%{transform:translate(2%,-1%)} 50%{transform:translate(-3%,2%)}
+    60%{transform:translate(1%,-4%)} 70%{transform:translate(-2%,1%)} 80%{transform:translate(3%,3%)} 90%{transform:translate(-1%,-2%)}
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    padding: 36px 72px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.98) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .logo {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 18px;
+    letter-spacing: 6px; text-transform: uppercase; color: var(--cream);
+  }
+  .logo span { color: var(--gold); }
+  .nav-link {
+    position: relative; color: var(--muted); text-decoration: none;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    font-weight: 400; transition: color 0.4s;
+  }
+  .nav-link:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    padding: 160px 72px 100px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-right::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--dark) 0%, transparent 40%);
+    z-index: 1;
+  }
+  .hero-right-img {
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 60% 40%, rgba(184,151,74,0.12) 0%, transparent 60%),
+                linear-gradient(135deg, #1a1810 0%, #0e0e0e 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-emblem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(140px, 20vw, 320px);
+    font-weight: 300; font-style: italic;
+    color: rgba(184,151,74,0.06);
+    letter-spacing: -10px; user-select: none; line-height: 1;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px; font-weight: 400;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 1s ease 0.2s forwards;
+  }
+  .hero-eyebrow::before { content: ''; width: 48px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6.5vw, 90px);
+    font-weight: 300; line-height: 1.0; letter-spacing: -1px; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 1s ease 0.4s forwards;
+  }
+  h1 em { font-style: italic; color: var(--gold2); }
+  .hero-body {
+    font-size: 16px; color: var(--muted); line-height: 1.9;
+    max-width: 440px; margin-bottom: 56px; font-weight: 300;
+    opacity: 0; animation: fadeUp 1s ease 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 1s ease 0.8s forwards;
+  }
+  .btn-gold {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 16px 44px;
+    font-family: 'Jost', sans-serif; font-size: 11px;
+    letter-spacing: 4px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.4s; text-decoration: none;
+    display: inline-block; position: relative; overflow: hidden;
+  }
+  .btn-gold::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.4s ease; z-index: -1;
+  }
+  .btn-gold:hover { color: var(--dark); }
+  .btn-gold:hover::before { transform: scaleX(1); }
+  .btn-ghost-text {
+    font-size: 12px; letter-spacing: 2px; color: var(--muted);
+    text-decoration: none; transition: color 0.3s; text-transform: uppercase;
+  }
+  .btn-ghost-text:hover { color: var(--cream); }
+  .hero-scroll {
+    position: absolute; bottom: 60px; left: 72px;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+    opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--dark2); padding: 20px 0;
+  }
+  .marquee-track {
+    display: flex; animation: marquee 30s linear infinite; width: max-content;
+  }
+  .marquee-item {
+    padding: 0 48px; font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 48px;
+  }
+  .marquee-item::after { content: '·'; color: var(--gold); font-size: 20px; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  .section { padding: 140px 72px; }
+  .section-sm { padding: 100px 72px; }
+  .eyebrow {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px; font-weight: 400;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.5px;
+  }
+  h2 em { font-style: italic; color: var(--gold2); }
+
+  /* PROPOSITION */
+  .proposition { display: grid; grid-template-columns: 1fr 1fr; gap: 120px; align-items: start; }
+  .proposition-left h2 { margin-bottom: 32px; }
+  .proposition-left p { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; }
+  .proposition-right { padding-top: 20px; }
+  .pillar {
+    padding: 40px 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 60px 1fr; gap: 24px; align-items: start;
+    transition: padding-left 0.4s; cursor: default;
+  }
+  .pillar:first-child { border-top: 1px solid var(--border); }
+  .pillar:hover { padding-left: 12px; }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300;
+    color: var(--gold); opacity: 0.5; line-height: 1; padding-top: 4px;
+  }
+  .pillar h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 10px; color: var(--cream); }
+  .pillar p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  /* SERVICES */
+  .services-bg { background: var(--dark2); }
+  .services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 100px; align-items: end; }
+  .services-header p { font-size: 16px; color: var(--muted); line-height: 1.9; margin-top: 20px; }
+  .service-note {
+    font-size: 13px; color: var(--muted);
+    padding: 20px 24px; border: 1px solid var(--border); line-height: 1.7;
+  }
+  .service-note strong { color: var(--cream); font-weight: 400; }
+  .services-list { display: flex; flex-direction: column; gap: 2px; }
+  .service-row {
+    background: var(--dark);
+    display: grid; grid-template-columns: 64px 1fr auto;
+    align-items: start; padding: 52px 56px; gap: 40px;
+    transition: background 0.4s; position: relative; overflow: hidden;
+  }
+  .service-row::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: var(--gold); transform: scaleY(0);
+    transform-origin: bottom; transition: transform 0.4s ease;
+  }
+  .service-row:hover { background: var(--dark3); }
+  .service-row:hover::before { transform: scaleY(1); }
+  .service-icon {
+    width: 48px; height: 48px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0; margin-top: 4px;
+  }
+  .service-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; margin-bottom: 8px; color: var(--cream); }
+  .service-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 400; }
+  .service-body > p { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 560px; margin-bottom: 24px; }
+  .service-includes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .service-chip {
+    font-size: 11px; letter-spacing: 1px; color: var(--muted);
+    padding: 5px 14px; border: 1px solid var(--border); transition: border-color 0.3s;
+  }
+  .service-row:hover .service-chip { border-color: rgba(184,151,74,0.35); }
+  .service-exclude { font-size: 12px; color: var(--muted); opacity: 0.7; font-style: italic; }
+  .service-price { text-align: right; flex-shrink: 0; padding-top: 4px; min-width: 180px; }
+  .price-fig {
+    font-family: 'Cormorant Garamond', serif; font-size: 52px;
+    font-weight: 300; color: var(--gold2); line-height: 1; white-space: nowrap;
+  }
+  .price-fig sup { font-size: 24px; vertical-align: super; font-weight: 300; }
+  .price-recurrence { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .price-sub { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; opacity: 0.8; }
+
+  /* EXTERNAL COSTS */
+  .ext-costs {
+    background: var(--dark3); border: 1px solid var(--border);
+    padding: 40px 56px; display: grid; grid-template-columns: 1fr auto;
+    gap: 60px; align-items: center; margin-top: 2px;
+  }
+  .ext-costs h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 8px; color: var(--cream); }
+  .ext-costs p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 500px; }
+  .ext-items { display: flex; gap: 40px; flex-shrink: 0; align-items: center; }
+  .ext-item { text-align: center; }
+  .ext-item .amount { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--cream); display: block; }
+  .ext-item .label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; display: block; }
+
+  /* PROTECTION */
+  .protection-full { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--border); }
+  .protection-text-col { background: var(--dark); padding: 100px 72px; }
+  .protection-text-col p { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; }
+  .pull-quote {
+    border-left: 1px solid var(--gold); padding: 4px 0 4px 28px; margin: 40px 0;
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.5;
+  }
+  .protection-price-col { background: var(--dark2); padding: 100px 72px; display: flex; flex-direction: column; justify-content: center; }
+  .big-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 96px; font-weight: 300;
+    color: var(--gold2); line-height: 1; display: flex; align-items: flex-start; gap: 4px; margin: 24px 0 12px;
+  }
+  .big-price sup { font-size: 36px; margin-top: 16px; }
+  .big-price-period { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 40px; }
+  .guarantee-list { list-style: none; margin-bottom: 40px; }
+  .guarantee-list li {
+    padding: 14px 0; border-bottom: 1px solid var(--border2);
+    font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 16px;
+  }
+  .guarantee-list li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  /* PROCESS */
+  .process-bg { background: var(--dark2); }
+  .process-line { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; margin-top: 80px; }
+  .process-line::before {
+    content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  }
+  .process-step { padding: 0 24px; text-align: center; position: relative; }
+  .process-dot {
+    width: 64px; height: 64px; border: 1px solid var(--border);
+    background: var(--dark2); border-radius: 50%; margin: 0 auto 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--gold);
+    transition: all 0.4s; position: relative; z-index: 1;
+  }
+  .process-step:hover .process-dot { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .process-step h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 12px; }
+  .process-step p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+  /* SUMMARY */
+  .summary-table { border: 1px solid var(--border); overflow: hidden; margin-top: 60px; }
+  .st-head {
+    display: grid; grid-template-columns: 1fr 200px 160px; padding: 20px 40px;
+    background: var(--dark3); font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--muted); gap: 20px; border-bottom: 1px solid var(--border);
+  }
+  .st-head span:last-child, .st-head span:nth-child(2) { text-align: right; }
+  .st-row {
+    display: grid; grid-template-columns: 1fr 200px 160px;
+    padding: 24px 40px; gap: 20px; border-bottom: 1px solid var(--border2);
+    transition: background 0.3s; align-items: start;
+  }
+  .st-row:last-child { border-bottom: none; }
+  .st-row:hover { background: var(--dark3); }
+  .st-name { font-size: 15px; font-weight: 400; }
+  .st-sub { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+  .st-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--gold2); text-align: right; }
+  .st-period { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 6px; }
+
+  /* FAQ */
+  .faq-list { margin-top: 80px; max-width: 800px; }
+  .faq-item { border-bottom: 1px solid var(--border2); padding: 36px 0; cursor: pointer; }
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+    display: flex; justify-content: space-between; align-items: start; gap: 20px; color: var(--cream);
+  }
+  .faq-plus { color: var(--gold); font-size: 24px; line-height: 1; flex-shrink: 0; font-weight: 200; transition: transform 0.3s; }
+  .faq-item.open .faq-plus { transform: rotate(45deg); }
+  .faq-a { font-size: 14px; color: var(--muted); line-height: 1.9; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+  .faq-item.open .faq-a { max-height: 200px; padding-top: 20px; }
+
+  /* CTA */
+  .cta-wrap { background: var(--dark); position: relative; overflow: hidden; }
+  .cta-inner {
+    padding: 160px 72px; position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .cta-wrap::before {
+    content: ''; position: absolute; right: -200px; top: -200px; width: 600px; height: 600px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(184,151,74,0.06) 0%, transparent 70%); pointer-events: none;
+  }
+  .cta-left h2 { margin-bottom: 24px; }
+  .cta-left p { font-size: 16px; color: var(--muted); line-height: 1.9; }
+  .cta-right { display: flex; flex-direction: column; gap: 16px; }
+  .cta-detail {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px; border: 1px solid var(--border); transition: border-color 0.3s;
+  }
+  .cta-detail:hover { border-color: var(--gold); }
+  .cta-detail-icon {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+  }
+  .cta-detail span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .cta-detail strong { display: block; font-size: 14px; font-weight: 400; color: var(--cream); margin-bottom: 2px; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 72px; border-top: 1px solid var(--border2);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; flex-wrap: wrap; background: var(--dark2);
+  }
+  footer p { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1100px) {
+    nav { padding: 28px 36px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 140px 36px 80px; }
+    .section { padding: 100px 36px; }
+    .section-sm { padding: 80px 36px; }
+    .proposition { grid-template-columns: 1fr; gap: 60px; }
+    .services-header { grid-template-columns: 1fr; }
+    .service-row { grid-template-columns: 1fr; padding: 40px 36px; }
+    .service-price { text-align: left; min-width: auto; }
+    .protection-full { grid-template-columns: 1fr; }
+    .protection-text-col, .protection-price-col { padding: 60px 36px; }
+    .process-line { grid-template-columns: 1fr 1fr; gap: 60px; }
+    .process-line::before { display: none; }
+    .cta-inner { grid-template-columns: 1fr; padding: 100px 36px; }
+    .st-head, .st-row { grid-template-columns: 1fr auto; }
+    .st-head span:first-child + span { display: none; }
+    .st-period { display: none; }
+    footer { padding: 40px 36px; }
+    .ext-costs { grid-template-columns: 1fr; padding: 32px 36px; }
+  }
+  @media (max-width: 600px) {
+    .process-line { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 24px 60px; }
+    .section { padding: 80px 24px; }
+    .section-sm { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-bg"></div>
+  <div class="logo">Presencia <span>Europea</span></div>
+  <a href="#contacto" class="nav-link">Consulta privada</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Para emprendedores latinoamericanos</div>
+    <h1>Tu empresa<br>en <em>España</em>,<br>donde tú estés</h1>
+    <p class="hero-body">Constituimos y gestionamos tu sociedad española de forma completamente remota. Sin viajes, sin intermediarios innecesarios, con la discreción y precisión que mereces.</p>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn-gold">Solicitar consulta</a>
+      <a href="#servicios" class="btn-ghost-text">Conocer los servicios</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-img">
+      <div class="hero-emblem">E</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Descubrir
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Sociedad Limitada española</div>
+    <div class="marquee-item">Proceso 100% remoto</div>
+    <div class="marquee-item">Acceso al mercado europeo</div>
+    <div class="marquee-item">Contratos notariales</div>
+    <div class="marquee-item">Dirección fiscal en España</div>
+    <div class="marquee-item">Gestión integral</div>
+    <div class="marquee-item">Administrador societario</div>
+    <div class="marquee-item">Protección de acciones</div>
+    <div class="marquee-item">Sociedad Limitada española</div>
+    <div class="marquee-item">Proceso 100% remoto</div>
+    <div class="marquee-item">Acceso al mercado europeo</div>
+    <div class="marquee-item">Contratos notariales</div>
+    <div class="marquee-item">Dirección fiscal en España</div>
+    <div class="marquee-item">Gestión integral</div>
+    <div class="marquee-item">Administrador societario</div>
+    <div class="marquee-item">Protección de acciones</div>
+  </div>
+</div>
+
+<!-- PROPOSITION -->
+<section class="section reveal">
+  <div class="proposition">
+    <div class="proposition-left">
+      <div class="eyebrow">Por qué nosotros</div>
+      <h2>Una presencia <em>europea</em> que abre puertas</h2>
+      <p>Tener una empresa en España no es solo un domicilio fiscal en otro continente. Es acceso a la infraestructura bancaria y jurídica de la Unión Europea, credibilidad internacional y la capacidad de operar y escalar sin las limitaciones del mercado local.</p>
+      <p>Nos especializamos en clientes que residen fuera de España y que necesitan un socio de confianza que gestione cada detalle con la discreción y eficiencia que este tipo de operación requiere.</p>
+    </div>
+    <div class="proposition-right">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div>
+          <h3>Operativa sin fronteras</h3>
+          <p>Acepta pagos internacionales, opera con cuentas SEPA europeas y accede a plataformas financieras que exigen una entidad con sede en la UE. Sin las fricciones habituales en América Latina.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div>
+          <h3>Credibilidad institucional</h3>
+          <p>Una sociedad española bajo el marco jurídico europeo genera confianza ante inversores, socios comerciales y entidades financieras que valoran la estabilidad regulatoria de la Unión Europea.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div>
+          <h3>Gestión delegada al 100%</h3>
+          <p>Desde la constitución hasta la contabilidad mensual, tú tomas las decisiones estratégicas y nosotros nos ocupamos de que todo esté en regla. Sin sorpresas, sin burocracia innecesaria.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div>
+          <h3>Confidencialidad y control</h3>
+          <p>Todos los acuerdos operativos se formalizan mediante contratos notariales. Tú mantienes el control real y efectivo de tu empresa en todo momento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="servicios">
+  <div class="services-header reveal">
+    <div>
+      <div class="eyebrow">Nuestros servicios</div>
+      <h2>Todo lo que <em>necesitas</em> para operar</h2>
+      <p>Cada servicio está diseñado para quienes operan desde fuera de España. Nos ocupamos de cada requisito legal y administrativo para que tú te centres exclusivamente en tu negocio.</p>
+    </div>
+    <div>
+      <div class="service-note">
+        <strong>Honorarios fijos y transparentes.</strong> Sin costes ocultos ni variables inesperadas. Los servicios de mantenimiento se renuevan con un único pago anual y pueden cancelarse con 30 días de antelación.
+      </div>
+    </div>
+  </div>
+
+  <div class="services-list reveal">
+
+    <div class="service-row">
+      <div class="service-icon">⚖️</div>
+      <div class="service-body">
+        <div class="service-tag">Servicio principal · Pago único</div>
+        <h3>Constitución de la Sociedad Limitada</h3>
+        <p>Gestionamos íntegramente la creación de tu empresa en España: desde la redacción de los estatutos sociales hasta la inscripción en el Registro Mercantil y el alta ante la Agencia Tributaria. El proceso es completamente remoto; no es necesario que te desplaces en ningún momento.</p>
+        <div class="service-includes">
+          <span class="service-chip">Redacción de estatutos</span>
+          <span class="service-chip">Coordinación con notaría</span>
+          <span class="service-chip">Inscripción Registro Mercantil</span>
+          <span class="service-chip">Obtención del NIF societario</span>
+          <span class="service-chip">Alta en Agencia Tributaria</span>
+          <span class="service-chip">Gestión 100% remota</span>
+        </div>
+        <p class="service-exclude">No incluye: honorarios de notaría (~€180) y tasas del Registro Mercantil (€40), que se abonan directamente a dichos organismos. Tampoco incluye el contrato entre socios (pacto parasocial) cuando la empresa tiene más de un socio, que se cotiza por separado.</p>
+      </div>
+      <div class="service-price">
+        <div class="price-fig"><sup>€</sup>1.300</div>
+        <div class="price-recurrence">Honorarios · Único</div>
+        <div class="price-sub">+ ~€220 costes externos<br>(notaría + registro)</div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-icon">🏛️</div>
+      <div class="service-body">
+        <div class="service-tag">Mantenimiento societario · Renovación anual</div>
+        <h3>Administrador Societario</h3>
+        <p>La ley española exige que el administrador de una Sociedad Limitada sea una persona física con residencia en España. Para quienes residen fuera del país, este servicio cubre ese requisito legal de forma íntegra. Actuamos como administrador nominal, asumiendo las obligaciones formales ante terceros y organismos oficiales, mientras tú conservas el control total sobre todas las decisiones de la empresa.</p>
+        <div class="service-includes">
+          <span class="service-chip">Administrador con residencia española</span>
+          <span class="service-chip">Representación ante organismos</span>
+          <span class="service-chip">Firma de documentos societarios</span>
+          <span class="service-chip">Soporte ante requerimientos legales</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <div class="price-fig"><sup>€</sup>2.000</div>
+        <div class="price-recurrence">Pago único anual</div>
+        <div class="price-sub">Se renueva cada año</div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-icon">📍</div>
+      <div class="service-body">
+        <div class="service-tag">Mantenimiento societario · Renovación anual</div>
+        <h3>Dirección y Domicilio Fiscal</h3>
+        <p>Toda empresa española debe tener una dirección física en España para recibir notificaciones de la Agencia Tributaria, el Registro Mercantil y cualquier organismo oficial. Ponemos a disposición de tu empresa ese domicilio real, gestionamos toda la correspondencia oficial y te mantenemos informado puntualmente de cualquier comunicación relevante.</p>
+        <div class="service-includes">
+          <span class="service-chip">Dirección postal en España</span>
+          <span class="service-chip">Recepción de notificaciones oficiales</span>
+          <span class="service-chip">Reenvío digital de documentación</span>
+          <span class="service-chip">Gestión de correspondencia</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <div class="price-fig"><sup>€</sup>500</div>
+        <div class="price-recurrence">Pago único anual</div>
+        <div class="price-sub">Se renueva cada año</div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-icon">📊</div>
+      <div class="service-body">
+        <div class="service-tag">Gestión operativa · Facturación mensual</div>
+        <h3>Gestoría y Gestión Contable</h3>
+        <p>El cumplimiento fiscal y contable en España es obligatorio y periódico. Nos encargamos de llevar la contabilidad de tu empresa al día, presentar las declaraciones trimestrales de IVA, gestionar el Impuesto de Sociedades y asesorarte ante cualquier requerimiento fiscal, para que puedas centrarte íntegramente en tu negocio.</p>
+        <div class="service-includes">
+          <span class="service-chip">Contabilidad mensual</span>
+          <span class="service-chip">Declaraciones trimestrales IVA</span>
+          <span class="service-chip">Impuesto de Sociedades</span>
+          <span class="service-chip">Asesoramiento fiscal continuo</span>
+          <span class="service-chip">Informes periódicos</span>
+        </div>
+      </div>
+      <div class="service-price">
+        <div class="price-fig"><sup>€</sup>200</div>
+        <div class="price-recurrence">Por mes</div>
+        <div class="price-sub">Según actividad<br>de la empresa</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ext-costs reveal">
+    <div>
+      <h4>Costes externos en la constitución</h4>
+      <p>Además de nuestros honorarios de gestión, la constitución requiere dos pagos directos a organismos oficiales españoles: los honorarios de la notaría por elevar a escritura pública los estatutos de la sociedad, y las tasas del Registro Mercantil por la inscripción. Ambos importes son fijos y están establecidos por la administración española.</p>
+    </div>
+    <div class="ext-items">
+      <div class="ext-item">
+        <span class="amount">~€180</span>
+        <span class="label">Notaría</span>
+      </div>
+      <div style="width:1px;background:var(--border);height:60px;"></div>
+      <div class="ext-item">
+        <span class="amount">€40</span>
+        <span class="label">Registro</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PROTECTION -->
+<div class="protection-full reveal">
+  <div class="protection-text-col">
+    <div class="eyebrow">Servicio especial</div>
+    <h2 style="font-size:clamp(32px,4vw,52px);margin-bottom:32px;">Protección y<br><em>Salvaguarda de Acciones</em></h2>
+    <p>En determinadas circunstancias, un emprendedor puede necesitar que su sociedad cuente con más de un socio formal —por exigencia de socios inversores, condiciones del sector, o para reforzar la estructura jurídica de la empresa— sin que eso implique ceder el control real del negocio.</p>
+    <p>En esos casos, nuestra empresa puede actuar como socio nominal dentro de la sociedad, manteniendo una participación formal que satisfaga ese requisito, mientras tú conservas la titularidad real y efectiva de todas las acciones y de cada decisión que se tome.</p>
+    <div class="pull-quote">
+      "Toda la operación se formaliza mediante contratos notarizados. Tu control sobre la empresa permanece intacto en todo momento."
+    </div>
+    <p>No es una cesión de poder. Es una herramienta de estructura societaria diseñada específicamente para protegerte a ti y a tu capital.</p>
+  </div>
+  <div class="protection-price-col">
+    <div class="eyebrow">Salvaguarda de acciones</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--cream);line-height:1.3;margin-bottom:4px;">Precio del servicio</h3>
+    <div class="big-price"><sup>€</sup>580</div>
+    <div class="big-price-period">Pago único anual · Se renueva cada año</div>
+    <ul class="guarantee-list">
+      <li>Participación nominal en la sociedad</li>
+      <li>Contrato notarial de titularidad real</li>
+      <li>Acuerdo de reserva de acciones a tu favor</li>
+      <li>Soporte legal ante requerimientos institucionales</li>
+      <li>Control operativo 100% en tus manos</li>
+      <li>Renovación anual del acuerdo</li>
+    </ul>
+    <a href="#contacto" class="btn-gold">Solicitar información</a>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="section process-bg" id="proceso">
+  <div class="reveal">
+    <div class="eyebrow">Cómo funciona</div>
+    <h2>De la decisión a la<br><em>empresa operativa</em></h2>
+  </div>
+  <div class="process-line reveal">
+    <div class="process-step">
+      <div class="process-dot">I</div>
+      <h3>Consulta inicial</h3>
+      <p>Reunión privada para entender tu situación específica, los servicios que necesitas y resolver cualquier duda. Sin compromiso.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">II</div>
+      <h3>Documentación</h3>
+      <p>Te enviamos un listado claro y preciso de lo necesario. Todo se gestiona de forma digital, sin desplazamientos ni trámites presenciales.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">III</div>
+      <h3>Constitución</h3>
+      <p>Nos coordinamos con la notaría y el Registro Mercantil. Recibes actualizaciones puntuales en cada etapa del proceso.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">IV</div>
+      <h3>Empresa activa</h3>
+      <p>Recibes toda la documentación legal. Tu empresa ya puede operar. Continuamos a tu lado con los servicios de mantenimiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section reveal">
+  <div class="eyebrow">Resumen de honorarios</div>
+  <h2>Todo claro, <em>sin letra pequeña</em></h2>
+  <div class="summary-table">
+    <div class="st-head">
+      <span>Servicio</span>
+      <span>Periodicidad</span>
+      <span>Honorarios</span>
+    </div>
+    <div class="st-row">
+      <div>
+        <div class="st-name">Constitución de empresa (SL)</div>
+        <div class="st-sub">Honorarios de gestión. Costes externos adicionales: ~€180 notaría + €40 registro. Contrato entre socios no incluido.</div>
+      </div>
+      <div class="st-period">Pago único</div>
+      <div class="st-price">€1.300</div>
+    </div>
+    <div class="st-row">
+      <div>
+        <div class="st-name">Administrador societario</div>
+        <div class="st-sub">Obligatorio si no tienes residencia española. Renovación anual.</div>
+      </div>
+      <div class="st-period">Anual</div>
+      <div class="st-price">€2.000</div>
+    </div>
+    <div class="st-row">
+      <div>
+        <div class="st-name">Dirección y domicilio fiscal</div>
+        <div class="st-sub">Dirección postal en España con gestión de correspondencia oficial. Renovación anual.</div>
+      </div>
+      <div class="st-period">Anual</div>
+      <div class="st-price">€500</div>
+    </div>
+    <div class="st-row">
+      <div>
+        <div class="st-name">Gestoría y contabilidad</div>
+        <div class="st-sub">Contabilidad mensual, IVA trimestral, Impuesto de Sociedades y asesoramiento fiscal continuo.</div>
+      </div>
+      <div class="st-period">Mensual</div>
+      <div class="st-price">€200</div>
+    </div>
+    <div class="st-row">
+      <div>
+        <div class="st-name">Protección y salvaguarda de acciones</div>
+        <div class="st-sub">Socio nominal con contratos notariales para estructuras que requieren más de un socio formal. Renovación anual.</div>
+      </div>
+      <div class="st-period">Anual</div>
+      <div class="st-price">€580</div>
+    </div>
+  </div>
+  <p style="margin-top:20px;font-size:12px;color:var(--muted);line-height:1.7;">Los precios no incluyen IVA español (21%). Los servicios anuales se renuevan con un único pago al año y pueden cancelarse con 30 días de antelación a la fecha de renovación.</p>
+</section>
+
+<!-- FAQ -->
+<section class="section-sm services-bg reveal">
+  <div class="eyebrow">Preguntas frecuentes</div>
+  <h2>Lo que más nos <em>preguntan</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">¿Es necesario viajar a España en algún momento? <span class="faq-plus">+</span></div>
+      <div class="faq-a">No. El proceso completo es 100% remoto. Gestionamos los poderes notariales y toda la documentación de forma digital. Puedes constituir y operar tu empresa española sin salir de tu país de residencia en ningún momento del proceso.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Qué tipo de empresa se constituye? <span class="faq-plus">+</span></div>
+      <div class="faq-a">Constituimos una Sociedad Limitada (SL), el equivalente español a una LLC. Es la forma jurídica más utilizada por emprendedores en España, con responsabilidad limitada al capital aportado y amplia flexibilidad operativa.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿El administrador puede tomar decisiones en mi empresa? <span class="faq-plus">+</span></div>
+      <div class="faq-a">No. El rol de administrador es estrictamente formal para cumplir el requisito legal de residencia española. El control real, las decisiones operativas y estratégicas, y la titularidad de la empresa permanecen contigo en todo momento, respaldado por contratos notariales.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Cuánto tiempo tarda el proceso de constitución? <span class="faq-plus">+</span></div>
+      <div class="faq-a">El proceso desde la consulta inicial hasta tener la empresa activa suele tomar entre 2 y 4 semanas, según los plazos del Registro Mercantil. Te mantenemos informado en cada etapa y anticipamos cada gestión para agilizar los tiempos al máximo.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Qué pasa con el contrato entre socios si hay más de uno? <span class="faq-plus">+</span></div>
+      <div class="faq-a">El pacto parasocial o contrato entre socios, necesario cuando la empresa tiene más de un socio, no está incluido en los honorarios de constitución. Es un documento personalizado que depende de la estructura específica de cada caso y se cotiza por separado en la consulta inicial.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Puedo contratar solo algunos servicios? <span class="faq-plus">+</span></div>
+      <div class="faq-a">Sí. La constitución es el único servicio obligatorio para crear la empresa. Los demás —administrador, dirección fiscal, gestoría y protección de acciones— son opcionales y los puedes contratar de forma independiente según las necesidades de tu operación.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap" id="contacto">
+  <div class="cta-inner reveal">
+    <div class="cta-left">
+      <div class="eyebrow">Consulta privada</div>
+      <h2>El primer paso <em>no cuesta nada</em></h2>
+      <p>Agenda una consulta privada sin compromiso. Te explicamos el proceso completo adaptado a tu situación, los servicios que necesitas y respondemos cualquier pregunta antes de comenzar.</p>
+      <div style="margin-top:40px;">
+        <a href="mailto:info@tudominio.com" class="btn-gold">Solicitar consulta gratuita</a>
+      </div>
+    </div>
+    <div class="cta-right">
+      <div class="cta-detail">
+        <div class="cta-detail-icon">🔒</div>
+        <span><strong>Consulta 100% confidencial</strong>Tu información se trata con absoluta discreción y no se comparte con terceros.</span>
+      </div>
+      <div class="cta-detail">
+        <div class="cta-detail-icon">📋</div>
+        <span><strong>Sin compromiso inicial</strong>La consulta es gratuita. Solo avanzamos cuando tú estés completamente seguro de querer proceder.</span>
+      </div>
+      <div class="cta-detail">
+        <div class="cta-detail-icon">⚡</div>
+        <span><strong>Respuesta en 24 horas</strong>Respondemos a todas las consultas en menos de un día hábil con una propuesta personalizada.</span>
+      </div>
+      <div class="cta-detail">
+        <div class="cta-detail-icon">🌍</div>
+        <span><strong>Especialistas en LATAM</strong>Trabajamos con clientes de México, Colombia, Argentina, Chile, Venezuela y toda la región.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">Presencia <span>Europea</span></div>
+  <p>© 2025 · Servicios de constitución y gestión de empresas en España</p>
+  <p>Precios sin IVA · Servicios especializados para no residentes en España</p>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
